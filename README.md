@@ -1,6 +1,6 @@
 # Animated Landing Experience
 
-A realistic, scroll-driven luxury product story. As you scroll, real photography carries one pastry through five moments: dramatic first light, flaky layers, pistachio cream, dark chocolate and berries, and a deep green gift box tied with ribbon.
+One croissant, centre stage, transformed by scroll. It splits into layers, pistachio cream appears inside, chocolate pours over, berries and gold land, a deep green box rises around it, and a ribbon ties itself. Price and call to action arrive last.
 
 **Live demo:** https://zainulabedinbaig.github.io/animated-landing-experience/
 
@@ -13,8 +13,9 @@ Product pages usually list features. This demo shows the other approach: a pinne
 ## How it works
 
 - Plain HTML, CSS and vanilla JavaScript. No build step, no dependencies.
-- Five real photographs crossfade inside a sticky full-screen stage while you scroll through a tall story section.
-- Each frame gets a slow push-in and gentle parallax drift; scroll position is eased with a lerp loop, so motion feels buttery, never jumpy.
+- The same croissant cutout stays centre stage for the whole story, duplicated as top and bottom halves with diagonal clip-paths so it genuinely splits open.
+- Layered real-photography elements composite in place: interior layers, pistachio cream band, chocolate overlay, berries, CSS gift box and an SVG ribbon that draws itself.
+- Scroll progress is eased with a lerp loop and split into seven smoothstep segments, so each transformation finishes before the next begins.
 - Editorial serif typography, dark green and gold palette, film grain, vignette and a gold progress rail.
 - Transform and opacity only, updated inside `requestAnimationFrame`.
 - `prefers-reduced-motion` visitors get a still hero and the full copy below, without scroll animation.
@@ -41,8 +42,8 @@ npx serve .
 
 ## Make it yours
 
-1. Replace the five photographs in `assets/` with your product photography, keeping the file names.
-2. Edit the five captions in `index.html`.
+1. Replace `assets/croissant.png` with a transparent cutout of your product, and swap the filling/topping photographs.
+2. Edit the seven captions in `index.html`.
 3. Change the palette in `styles.css` under `:root`.
 
 ## Daily series
