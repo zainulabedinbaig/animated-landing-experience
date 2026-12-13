@@ -3,128 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atelier Lumière — A Pastry, Told Slowly</title>
-<meta name="description" content="An original scroll-driven animated landing page demo by Zain ul Abedin Baig. A luxury pastry story told in stages as you scroll.">
+<title>Atelier Lumière — The Winter Box</title>
+<meta name="description" content="A scroll-driven luxury pastry story. Layers, pistachio cream, dark chocolate and berries, finished as a gift.">
+<meta property="og:title" content="Atelier Lumière — The Winter Box">
+<meta property="og:description" content="One pastry, told slowly. A realistic scroll-driven product experience.">
+<meta property="og:image" content="docs/preview.jpg">
+<link rel="preload" as="image" href="assets/hero.jpg">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#story">Skip to story</a>
-<header class="nav">
-  <a class="brand" href="#top">ATELIER&nbsp;LUMIÈRE</a>
-  <nav aria-label="Main">
-    <a href="#story">Story</a><a href="#craft">Craft</a><a href="#reserve">Reserve</a>
-  </nav>
-  <a class="nav-cta" href="#reserve">Winter box £18</a>
+<a class="skip" href="#details">Skip to details</a>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Atelier Lumière home">ATELIER&nbsp;LUMIÈRE</a>
+  <span class="top-note">Manchester · Winter Collection</span>
+  <a class="top-cta" href="#reserve">Reserve — £18</a>
 </header>
-
-<main id="top">
-  <!-- Pinned scroll story: product transforms through stages -->
-  <section class="story" id="story" aria-label="Scroll story">
-    <div class="stage-wrap">
-      <div class="glow" aria-hidden="true"></div>
-      <div class="snow" aria-hidden="true"></div>
-
-      <div class="product" id="product" aria-hidden="true">
-        <div class="box-base"></div>
-        <div class="box-lid"></div>
-        <div class="ribbon-v"></div>
-        <div class="ribbon-h"></div>
-        <div class="bow"><span></span><span></span></div>
-        <svg class="pastry" viewBox="0 0 600 380" role="img" aria-label="Illustrated golden pastry">
-          <defs>
-            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#f6c453"/><stop offset=".55" stop-color="#d98a2b"/><stop offset="1" stop-color="#9a5514"/>
-            </linearGradient>
-            <linearGradient id="cream" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#7fae5a"/><stop offset="1" stop-color="#4d7c3a"/>
-            </linearGradient>
-          </defs>
-          <g class="layer layer-back">
-            <path d="M70 250 C120 130 250 70 330 95 C430 125 520 210 535 255 C450 285 360 255 300 260 C220 268 130 285 70 250 Z" fill="url(#gold)"/>
-          </g>
-          <g class="cream-layer">
-            <path d="M95 255 C180 205 300 195 405 215 C455 225 500 245 520 260 C430 292 300 288 190 282 C145 280 110 272 95 255 Z" fill="url(#cream)"/>
-          </g>
-          <g class="layer layer-front">
-            <path d="M60 275 C130 185 260 140 350 160 C450 182 525 240 545 285 C455 320 350 292 285 300 C200 310 110 315 60 275 Z" fill="url(#gold)"/>
-            <path d="M150 230 q40 -55 95 -70 M250 215 q45 -60 105 -72 M365 220 q50 -45 100 -38" stroke="#8a4d12" stroke-width="10" fill="none" stroke-linecap="round" opacity=".55"/>
-          </g>
-          <g class="chocolate">
-            <path d="M110 215 C200 150 330 135 445 175 C380 190 350 215 315 205 C275 193 260 225 215 218 C170 211 150 235 110 215 Z" fill="#3a1d12"/>
-          </g>
-          <g class="berries">
-            <circle cx="210" cy="180" r="17" fill="#b81f3d"/><circle cx="300" cy="158" r="20" fill="#cf2747"/>
-            <circle cx="392" cy="178" r="16" fill="#a81634"/><circle cx="255" cy="195" r="12" fill="#e8b64c"/>
-            <circle cx="348" cy="198" r="11" fill="#e8b64c"/>
-          </g>
-        </svg>
-        <div class="shadow"></div>
-      </div>
-
+<main>
+<section class="story" id="story" aria-label="The Winter Box story">
+  <div class="stage">
+    <div class="frames">
+      <figure class="frame is-active"><img src="assets/hero.jpg" alt="Two golden croissants in dramatic light on a dark reflective surface" fetchpriority="high"></figure>
+      <figure class="frame"><img src="assets/layers.jpg" alt="Fresh croissants on a dark reflective surface, flaky layers catching the light" loading="lazy"></figure>
+      <figure class="frame"><img src="assets/pistachio.jpg" alt="Pistachio cream pastry on a black plate, topped with crushed pistachios" loading="lazy"></figure>
+      <figure class="frame"><img src="assets/chocolate.jpg" alt="Croissant covered in dark chocolate with strawberries and almond flakes" loading="lazy"></figure>
+      <figure class="frame"><img src="assets/gift.jpg" alt="Deep green gift box tied with green and cream ribbon in warm light" loading="lazy"></figure>
+    </div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="copy">
+      <p class="eyebrow"><span id="stageNo">01</span> — The Winter Box</p>
       <div class="captions" aria-live="polite">
-        <article class="caption is-active" data-stage="0">
-          <p class="eyebrow">Winter atelier · Manchester</p>
-          <h1>One pastry.<br><em>Told slowly.</em></h1>
-          <p>Scroll, and watch a simple morning bake become the gift everyone remembers.</p>
-        </article>
-        <article class="caption" data-stage="1">
-          <p class="eyebrow">01 · The layers</p>
-          <h2>Folded by hand,<br>rested overnight.</h2>
-          <p>Butter, flour and patience. Nothing rushed, nothing hidden.</p>
-        </article>
-        <article class="caption" data-stage="2">
-          <p class="eyebrow">02 · The filling</p>
-          <h2>Pistachio cream,<br>whipped to silk.</h2>
-          <p>Roasted nuts, a little sea salt, and just enough sweetness.</p>
-        </article>
-        <article class="caption" data-stage="3">
-          <p class="eyebrow">03 · The finish</p>
-          <h2>Dark chocolate,<br>winter berries.</h2>
-          <p>A glossy pour, bright fruit, and a dusting of gold.</p>
-        </article>
-        <article class="caption" data-stage="4">
-          <p class="eyebrow">04 · The box</p>
-          <h2>Nestled, never pressed.</h2>
-          <p>Deep green board, soft tissue, and room to breathe.</p>
-        </article>
-        <article class="caption" data-stage="5">
-          <p class="eyebrow">05 · The ribbon</p>
-          <h2>Tied by hand.<br>Ready to give.</h2>
-          <p>The Winter Box, £18. Made in small batches, while the season lasts.</p>
-          <a class="btn" href="#reserve">Reserve yours</a>
-        </article>
+        <article class="caption is-active"><h1>A pastry,<br><em>told slowly.</em></h1><p>Scroll. Watch it become a gift.</p></article>
+        <article class="caption"><h2>Twenty-seven<br><em>layers.</em></h2><p>Butter, folded by hand. Baked until the edges shatter.</p></article>
+        <article class="caption"><h2>Pistachio,<br><em>whipped light.</em></h2><p>Sicilian pistachio cream, piped while the pastry is still warm.</p></article>
+        <article class="caption"><h2>Dark chocolate.<br><em>Winter berries.</em></h2><p>A slow pour, toasted almonds, nothing rushed.</p></article>
+        <article class="caption"><h2>Ready<br><em>to give.</em></h2><p>The Winter Box. £18, tied by hand in Manchester.</p><a class="btn" href="#reserve">Reserve yours</a></article>
       </div>
-
-      <div class="progress" aria-hidden="true"><span id="bar"></span></div>
-      <p class="scroll-hint" aria-hidden="true">Scroll</p>
     </div>
-    <div class="spacer"></div>
-  </section>
-
-  <section class="craft" id="craft">
-    <p class="eyebrow reveal">Why it works</p>
-    <h2 class="reveal">A product page that behaves like a film.</h2>
-    <div class="cards">
-      <article class="card reveal"><h3>Scroll is the remote</h3><p>Each stage is pinned to your scroll position, so the story moves at your pace, forwards or back.</p></article>
-      <article class="card reveal"><h3>Motion with manners</h3><p>Transform and opacity only, eased gently. Reduced-motion visitors get the full story without the movement.</p></article>
-      <article class="card reveal"><h3>Built to sell</h3><p>Price, proof and a clear next step arrive exactly when desire peaks, at the ribbon moment.</p></article>
-    </div>
-  </section>
-
-  <section class="reserve" id="reserve">
-    <div class="reserve-inner reveal">
-      <p class="eyebrow">Winter Box · £18</p>
-      <h2>Give the slow gift.</h2>
-      <p>Demo landing page. No orders are taken here. Built as a portfolio piece showing scroll-driven product storytelling for food, beauty and gift brands.</p>
-      <a class="btn btn-light" href="https://techzimmo.co.uk" rel="noopener">Built by Techzimmo</a>
-    </div>
-  </section>
+    <div class="rail" aria-hidden="true"><span id="railFill"></span></div>
+    <p class="scroll-hint" id="scrollHint">Scroll</p>
+  </div>
+</section>
+<section class="details" id="details">
+  <p class="eyebrow dark">Inside the box</p>
+  <h2>Made in small batches.<br><em>Gone by noon.</em></h2>
+  <div class="grid">
+    <article><span>01</span><h3>The pastry</h3><p>Laminated over three days, baked each morning. Crisp outside, honeycomb within.</p></article>
+    <article><span>02</span><h3>The filling</h3><p>Pistachio cream and dark chocolate, balanced so neither shouts.</p></article>
+    <article><span>03</span><h3>The finish</h3><p>Berries, toasted almonds and a deep green box, tied by hand.</p></article>
+  </div>
+</section>
+<section class="reserve" id="reserve">
+  <img src="assets/gift.jpg" alt="Deep green gift box with ribbon in warm light" loading="lazy">
+  <div>
+    <p class="eyebrow">Winter Collection</p>
+    <h2>The Winter Box<br><em>£18</em></h2>
+    <p>Collection from Manchester, Thursday to Sunday. A fictional product experience, built to show what a product page can feel like.</p>
+    <a class="btn" href="https://techzimmo.co.uk" rel="noopener">Built by Techzimmo</a>
+  </div>
+</section>
 </main>
-
 <footer>
-  <p>Atelier Lumière is a fictional demo brand. Original design and code by Zain ul Abedin Baig.</p>
-  <p><a href="https://github.com/zainulabedinbaig">GitHub</a> · <a href="https://techzimmo.co.uk">Techzimmo</a></p>
+  <p>Atelier Lumière is a fictional brand created for this demo.</p>
+  <p>Photography via Pexels — ready made, PEEP THIS PHOTO, Daka and Grzegorz Lewandowski. Full credits in the README.</p>
+  <p>By <a href="https://github.com/zainulabedinbaig">Zain ul Abedin Baig</a> · <a href="https://techzimmo.co.uk">Techzimmo</a></p>
 </footer>
-<script src="script.js"></script>
+<script src="script.js" defer></script>
 </body>
 </html>

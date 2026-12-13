@@ -1,86 +1,59 @@
-// Scroll-driven product story. Progress 0..1 across the tall .story section
-// drives pastry stages, box, ribbon, captions and the progress bar.
+// Realistic photo story: scroll progress crossfades five real photographs,
+// each with a slow cinematic push-in. Transform and opacity only.
 (function () {
   var story = document.querySelector('.story');
-  var bar = document.getElementById('bar');
+  var frames = Array.prototype.slice.call(document.querySelectorAll('.frame'));
   var captions = Array.prototype.slice.call(document.querySelectorAll('.caption'));
-  var product = document.getElementById('product');
-  var back = document.querySelector('.layer-back');
-  var front = document.querySelector('.layer-front');
-  var cream = document.querySelector('.cream-layer');
-  var choc = document.querySelector('.chocolate');
-  var berries = document.querySelector('.berries');
-  var boxBase = document.querySelector('.box-base');
-  var boxLid = document.querySelector('.box-lid');
-  var ribbonV = document.querySelector('.ribbon-v');
-  var ribbonH = document.querySelector('.ribbon-h');
-  var bow = document.querySelector('.bow');
+  var rail = document.getElementById('railFill');
+  var stageNo = document.getElementById('stageNo');
+  var hint = document.getElementById('scrollHint');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var N = frames.length;
 
   function clamp(v) { return Math.max(0, Math.min(1, v)); }
-  // Local progress of p inside [a,b], eased.
-  function seg(p, a, b) {
-    var t = clamp((p - a) / (b - a));
-    return t * t * (3 - 2 * t);
-  }
+  function smooth(t) { t = clamp(t); return t * t * (3 - 2 * t); }
 
   function render(p) {
-    var split = seg(p, 0.14, 0.34);      // layers separate
-    var fill = seg(p, 0.30, 0.48);       // pistachio cream appears
-    var finish = seg(p, 0.46, 0.62);     // chocolate + berries
-    var box = seg(p, 0.62, 0.80);        // gift box rises, lid closes
-    var ribbon = seg(p, 0.78, 0.95);     // ribbon + bow
-
-    var settle = 1 - box * 0.55;         // layers come back together in the box
-    back.style.transform = 'translateY(' + (-46 * split * settle) + 'px) rotate(' + (-2.5 * split * settle) + 'deg)';
-    front.style.transform = 'translateY(' + (30 * split * settle) + 'px)';
-    cream.style.opacity = fill;
-    cream.style.transform = 'scaleX(' + (0.55 + 0.45 * fill) + ')';
-    choc.style.opacity = finish;
-    choc.style.transform = 'translateY(' + (-26 * (1 - finish)) + 'px)';
-    berries.style.opacity = finish;
-    berries.style.transform = 'translateY(' + (-34 * (1 - finish)) + 'px)';
-
-    boxBase.style.opacity = box;
-    boxBase.style.transform = 'translateY(' + (40 * (1 - box)) + 'px) scale(' + (0.96 + 0.04 * box) + ')';
-    boxLid.style.opacity = seg(p, 0.70, 0.84);
-    boxLid.style.transform = 'translateY(' + (-70 * (1 - seg(p, 0.70, 0.84))) + 'px)';
-    ribbonV.style.opacity = ribbon;
-    ribbonH.style.opacity = ribbon;
-    bow.style.opacity = ribbon;
-    bow.style.transform = 'translate(-50%,' + (-16 * (1 - ribbon)) + 'px) scale(' + (0.7 + 0.3 * ribbon) + ')';
-
-    product.style.transform = 'translateY(calc(-6vh + ' + (Math.sin(p * Math.PI) * -12) + 'px)) rotate(' + ((p - 0.5) * 2) + 'deg)';
-    bar.style.width = (p * 100) + '%';
-
-    var idx = Math.min(captions.length - 1, Math.floor(p * captions.length));
-    captions.forEach(function (c, i) { c.classList.toggle('is-active', i === idx); });
-  }
-
-  var ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () {
-      var rect = story.getBoundingClientRect();
-      var total = story.offsetHeight - window.innerHeight;
-      render(clamp(-rect.top / total));
-      ticking = false;
+    // Position in "stage units": 0 .. N-1
+    var pos = p * (N - 1);
+    frames.forEach(function (frame, i) {
+      var d = pos - i;                 // distance from this frame's moment
+      var fade = smooth(1 - Math.abs(d) / 0.62);
+      var local = clamp(d + 0.5);      // 0 entering, 1 leaving
+      var scale = 1.14 - 0.14 * local; // slow push-in, never jumps
+      var y = (0.5 - local) * 3.2;     // gentle parallax drift (%)
+      frame.style.opacity = fade;
+      frame.style.transform = 'scale(' + scale + ') translateY(' + y + '%)';
+      frame.style.zIndex = i;
+      frame.classList.toggle('is-active', Math.abs(d) < 0.5);
     });
+    var idx = Math.round(pos);
+    captions.forEach(function (c, i) { c.classList.toggle('is-active', i === idx); });
+    stageNo.textContent = '0' + (idx + 1);
+    rail.style.height = (p * 100) + '%';
+    hint.style.opacity = p > 0.03 ? 0 : 1;
   }
 
-  if (reduced) {
-    render(1); // final state, no scroll animation
-    captions.forEach(function (c, i) { c.classList.toggle('is-active', i === 0); });
-  } else {
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    onScroll();
-  }
+  if (reduced) { render(0); return; }
 
-  // Reveal-on-enter for the sections below the story.
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('in'); });
-  }, { threshold: 0.18 });
-  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  var ticking = false, current = 0, target = 0;
+  function measure() {
+    var rect = story.getBoundingClientRect();
+    var total = story.offsetHeight - window.innerHeight;
+    target = clamp(-rect.top / total);
+  }
+  function loop() {
+    current += (target - current) * 0.085;   // buttery easing towards scroll
+    if (Math.abs(target - current) < 0.0004) current = target;
+    render(current);
+    if (current !== target) requestAnimationFrame(loop);
+    else ticking = false;
+  }
+  function onScroll() {
+    measure();
+    if (!ticking) { ticking = true; requestAnimationFrame(loop); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  measure(); current = target; render(current);
 })();
