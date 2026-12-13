@@ -3,88 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atelier Lumière — The Winter Box</title>
-<meta name="description" content="One croissant, transformed by scroll: layers, pistachio cream, chocolate, berries, gift box and ribbon.">
-<meta property="og:title" content="Atelier Lumière — The Winter Box">
-<meta property="og:description" content="Scroll and watch one pastry become a gift.">
-<meta property="og:image" content="docs/preview.jpg">
-<link rel="preload" as="image" href="assets/croissant.png">
+<title>Lox &amp; Crumb — Breakfast, Built by Scroll</title>
+<meta name="description" content="A scroll-driven animated landing page. Keep scrolling and breakfast builds itself, layer by layer.">
+<link rel="preload" as="image" href="assets/bagel-base.webp">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#details">Skip to details</a>
-<header class="topbar">
-  <a class="brand" href="#">ATELIER&nbsp;LUMIÈRE</a>
-  <span class="top-note">Manchester · Winter Collection</span>
-  <a class="top-cta" href="#reserve">Reserve — £18</a>
+<a class="skip" href="#order">Skip to order</a>
+<header class="nav">
+  <span class="brand">LOX <em>&amp;</em> CRUMB</span>
+  <span class="nav-note">Manchester · Mornings only</span>
+  <a class="nav-cta" href="#order">Order — £9.50</a>
 </header>
 <main>
-<section class="story" id="story" aria-label="One croissant becoming the Winter Box">
-  <div class="stage" id="stage">
-    <div class="glow" aria-hidden="true"></div>
-    <div class="grain" aria-hidden="true"></div>
-
-    <!-- ONE product, centre stage, transforming in place -->
-    <div class="product" id="product" aria-hidden="true">
-      <div class="box-back"></div>
-      <div class="shadow"></div>
-      <div class="interior"></div>
-      <div class="cream"></div>
-      <img class="half half-bottom" src="assets/croissant.png" alt="">
-      <img class="half half-top" src="assets/croissant.png" alt="Golden croissant, centre stage">
-      <div class="chocolate"></div>
-      <div class="berry berry-1"></div><div class="berry berry-2"></div><div class="berry berry-3"></div>
-      <div class="gold" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="box-front"><span>ATELIER LUMIÈRE</span></div>
-      <svg class="ribbon" viewBox="0 0 720 520" preserveAspectRatio="none" aria-hidden="true">
-        <path class="ribbon-line" d="M360 118 L360 470"/>
-        <path class="ribbon-line" d="M92 300 L628 300"/>
-        <path class="ribbon-bow" d="M360 118 C300 52 218 62 232 112 C244 156 322 150 360 118 C398 150 476 156 488 112 C502 62 420 52 360 118"/>
-        <path class="ribbon-tail" d="M360 118 C340 168 318 196 292 224 M360 118 C382 168 404 196 430 224"/>
-      </svg>
-    </div>
-
+<section class="story" id="story" aria-label="Scroll to build the bagel">
+  <div class="stage">
+    <div class="bg-word" id="bgWord" aria-hidden="true">TOAST</div>
     <div class="copy">
-      <p class="eyebrow"><span id="stageNo">01</span> / 07 — The Winter Box</p>
-      <div class="captions" aria-live="polite">
-        <article class="caption is-active"><h1>One croissant.<br><em>Centre stage.</em></h1><p>Scroll. It becomes a gift.</p></article>
-        <article class="caption"><h2>It splits.<br><em>Twenty-seven layers.</em></h2><p>Butter, folded by hand, opened slowly.</p></article>
-        <article class="caption"><h2>Pistachio cream,<br><em>inside.</em></h2><p>Sicilian pistachio, whipped light, piped warm.</p></article>
-        <article class="caption"><h2>Chocolate,<br><em>poured over.</em></h2><p>Dark, glossy, allowed to drip.</p></article>
-        <article class="caption"><h2>Berries.<br><em>A touch of gold.</em></h2><p>Winter fruit, placed one by one.</p></article>
-        <article class="caption"><h2>Into the box.<br><em>Deep green.</em></h2><p>Lowered in, never dropped.</p></article>
-        <article class="caption"><h2>Tied by hand.<br><em>£18.</em></h2><p>The Winter Box, ready to give.</p><a class="btn" href="#reserve">Reserve yours</a></article>
-      </div>
+      <p class="eyebrow"><span id="counter">01 / 07</span> — THE MORNING STACK</p>
+      <h1 id="headline">It starts<br>with toast.</h1>
+      <p class="sub" id="sub">A sesame bagel, split and toasted until the edges catch. Keep scrolling — breakfast builds itself.</p>
+      <p class="scroll-hint" id="hint">Scroll to build ↓</p>
+    </div>
+    <div class="stack" id="stack" aria-hidden="true">
+      <div class="plate"></div>
+      <img class="layer" data-layer="0" src="assets/bagel-base.webp" alt="">
+      <img class="layer" data-layer="1" src="assets/cream.webp" alt="">
+      <img class="layer" data-layer="2" src="assets/salmon.webp" alt="">
+      <img class="layer" data-layer="3" src="assets/cucumber.webp" alt="">
+      <img class="layer" data-layer="4" src="assets/onion.webp" alt="">
+      <img class="layer" data-layer="5" src="assets/bagel-top.webp" alt="">
+      <div class="final-photo"><img src="assets/stacked.jpg" alt="Finished smoked salmon bagel with cucumber and dill on a plate"></div>
     </div>
     <div class="rail" aria-hidden="true"><span id="railFill"></span></div>
-    <p class="scroll-hint" id="scrollHint">Scroll</p>
   </div>
 </section>
-
-<section class="details" id="details">
-  <p class="eyebrow dark">Inside the box</p>
-  <h2>Made in small batches.<br><em>Gone by noon.</em></h2>
-  <div class="grid">
-    <article><span>01</span><h3>The pastry</h3><p>Laminated over three days, baked each morning. Crisp outside, honeycomb within.</p></article>
-    <article><span>02</span><h3>The filling</h3><p>Pistachio cream and dark chocolate, balanced so neither shouts.</p></article>
-    <article><span>03</span><h3>The finish</h3><p>Berries, gold and a deep green box, tied by hand.</p></article>
+<section class="menu" id="order">
+  <p class="eyebrow dark">INSIDE THE STACK</p>
+  <h2>Six layers.<br>No shortcuts.</h2>
+  <ul class="ingredients">
+    <li><span>01</span> Sesame bagel, toasted</li>
+    <li><span>02</span> Whipped cream cheese, chives</li>
+    <li><span>03</span> Smoked salmon, folded thick</li>
+    <li><span>04</span> Cucumber, cut on the ridge</li>
+    <li><span>05</span> Pickled onion, capers, dill</li>
+    <li><span>06</span> The seeded top, pressed once</li>
+  </ul>
+  <div class="order-row">
+    <p class="price">£9.50</p>
+    <a class="btn" href="mailto:hello@techzimmo.co.uk?subject=Morning%20Stack%20order">Order the Morning Stack</a>
   </div>
-</section>
-<section class="reserve" id="reserve">
-  <img src="assets/gift.jpg" alt="Deep green gift box with ribbon in warm light" loading="lazy">
-  <div>
-    <p class="eyebrow">Winter Collection</p>
-    <h2>The Winter Box<br><em>£18</em></h2>
-    <p>Collection from Manchester, Thursday to Sunday. A fictional product experience, built to show what a product page can feel like.</p>
-    <a class="btn" href="https://techzimmo.co.uk" rel="noopener">Built by Techzimmo</a>
-  </div>
+  <p class="fine">Fictional breakfast bar, real scroll animation. Built as a portfolio demo by Zain ul Abedin Baig, Techzimmo. Food photography via Pexels, credited in the repository README.</p>
 </section>
 </main>
-<footer>
-  <p>Atelier Lumière is a fictional brand created for this demo.</p>
-  <p>Photography via Pexels — ready made, PEEP THIS PHOTO, Daka and Grzegorz Lewandowski. Full credits in the README.</p>
-  <p>By <a href="https://github.com/zainulabedinbaig">Zain ul Abedin Baig</a> · <a href="https://techzimmo.co.uk">Techzimmo</a></p>
-</footer>
-<script src="script.js" defer></script>
+<script src="script.js"></script>
 </body>
 </html>

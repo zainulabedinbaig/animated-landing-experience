@@ -1,51 +1,66 @@
-// One product centre stage, transformed by scroll in seven stages:
-// whole -> splits -> pistachio inside -> chocolate -> berries/gold -> box -> ribbon.
-(function () {
-  var story = document.getElementById('story');
-  var stage = document.getElementById('stage');
-  var captions = Array.prototype.slice.call(document.querySelectorAll('.caption'));
-  var stageNo = document.getElementById('stageNo');
-  var rail = document.getElementById('railFill');
-  var hint = document.getElementById('scrollHint');
-  if (!story || !stage) return;
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function seg(p, a, b) {
-    var t = (p - a) / (b - a);
-    t = Math.max(0, Math.min(1, t));
-    return t * t * (3 - 2 * t); // smoothstep
+// Breakfast builds itself: each scroll segment drops one ingredient layer
+// onto the stack, exploded upward so every layer stays visible, then the
+// finished sandwich photograph lands as the final stage.
+(function(){
+  var story=document.getElementById('story');
+  var layers=[].slice.call(document.querySelectorAll('.layer'));
+  var finalPhoto=document.querySelector('.final-photo');
+  var headline=document.getElementById('headline'),sub=document.getElementById('sub');
+  var counter=document.getElementById('counter'),bg=document.getElementById('bgWord');
+  var rail=document.getElementById('railFill'),hint=document.getElementById('hint');
+  var stages=[
+    {word:'TOAST',head:'It starts<br>with <i>toast.</i>',sub:'A sesame bagel, split and toasted until the edges catch. Keep scrolling — breakfast builds itself.'},
+    {word:'WHIP',head:'Whipped<br><i>thick.</i>',sub:'Cream cheese beaten light, chives folded through, spread right to the edge. No bare corners.'},
+    {word:'CURE',head:'Salmon,<br><i>folded.</i>',sub:'Smoked salmon laid in loose folds so every bite gets the silky part and the salty edge.'},
+    {word:'CRUNCH',head:'Cold<br><i>crunch.</i>',sub:'Cucumber cut on the ridge, straight from the fridge. This is the layer you hear.'},
+    {word:'BITE',head:'A little<br><i>bite.</i>',sub:'Pickled onion, capers and dill. Sharp enough to wake the salmon up.'},
+    {word:'SEED',head:'The seeded<br><i>top.</i>',sub:'The top half comes down and gets pressed exactly once. Any more and the stack slides.'},
+    {word:'STACK',head:'Breakfast,<br><i>stacked.</i>',sub:'Six layers, built by your scroll. The Morning Stack — £9.50, mornings only.'}
+  ];
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function clamp(v){return Math.max(0,Math.min(1,v))}
+  function smooth(v){v=clamp(v);return v*v*(3-2*v)}
+  function easeOut(v){return 1-Math.pow(1-clamp(v),3)}
+  var target=0,current=0,stageShown=-1;
+  function measure(){
+    var r=story.getBoundingClientRect();
+    var total=story.offsetHeight-window.innerHeight;
+    target=total>0?clamp(-r.top/total):1;
   }
-  function set(name, v) { stage.style.setProperty(name, v.toFixed(4)); }
-
-  var target = 0, current = 0, raf = null;
-  function measure() {
-    var r = story.getBoundingClientRect();
-    var total = story.offsetHeight - window.innerHeight;
-    target = total > 0 ? Math.max(0, Math.min(1, -r.top / total)) : 0;
-    if (!raf) raf = requestAnimationFrame(tick);
+  function render(p){
+    // 7 stages across progress; layer i drops during segment i (0 = base present at start)
+    layers.forEach(function(el,i){
+      var drop=i===0?1:easeOut((p-(i-1)/7)*7*1.15);
+      var lift=(layers.length-1-i)*7.5; // exploded offset, base lowest
+      var settle=smooth((p-5/7)*7); // layers compress together before final
+      var y=(1-drop)*-130 - lift*(1-settle*0.82);
+      var rot=(1-drop)*(i%2?14:-14)+i*9*drop;
+      el.style.opacity=drop<=0?0:1;
+      el.style.transform='translateY('+y+'%) rotate('+rot+'deg) scale('+(0.92+0.08*drop)+')';
+      el.style.zIndex=10+i;
+    });
+    var fin=smooth((p-6/7)*7*1.2);
+    finalPhoto.style.opacity=fin;
+    finalPhoto.style.transform='translateY('+((1-fin)*7)+'%) scale('+(0.96+0.04*fin)+')';
+    finalPhoto.style.zIndex=30;
+    rail.style.height=(p*100)+'%';
+    var idx=Math.min(6,Math.floor(p*7+0.15));
+    if(idx!==stageShown){
+      stageShown=idx;
+      headline.innerHTML=stages[idx].head;
+      sub.textContent=stages[idx].sub;
+      bg.textContent=stages[idx].word;
+      counter.textContent=('0'+(idx+1))+' / 07';
+      hint.style.opacity=idx===0?1:0;
+    }
   }
-  function render(p) {
-    set('--split', seg(p, 0.13, 0.30));
-    set('--creamP', seg(p, 0.31, 0.46));
-    set('--choc', seg(p, 0.47, 0.61));
-    set('--berry', seg(p, 0.62, 0.73));
-    set('--box', seg(p, 0.74, 0.87));
-    set('--ribbon', seg(p, 0.875, 0.985));
-    set('--zoom', 1 + seg(p, 0, 0.13) * 0.05 - seg(p, 0.74, 0.9) * 0.07);
-    var idx = Math.min(6, Math.floor(p * 7));
-    captions.forEach(function (c, i) { c.classList.toggle('is-active', i === idx); });
-    if (stageNo) stageNo.textContent = '0' + (idx + 1);
-    if (rail) rail.style.transform = 'scaleY(' + p + ')';
-    if (hint) hint.style.opacity = p > 0.03 ? '0' : '1';
-  }
-  function tick() {
-    current += (target - current) * 0.085;
-    if (Math.abs(target - current) < 0.0004) current = target;
+  if(reduced){render(1);return;}
+  function loop(){
+    measure();
+    current+=(target-current)*0.085;
+    if(Math.abs(target-current)<0.0004)current=target;
     render(current);
-    raf = current !== target ? requestAnimationFrame(tick) : null;
+    requestAnimationFrame(loop);
   }
-  if (reduced) { render(1); return; }
-  window.addEventListener('scroll', measure, { passive: true });
-  window.addEventListener('resize', measure);
-  measure();
+  requestAnimationFrame(loop);
 })();
